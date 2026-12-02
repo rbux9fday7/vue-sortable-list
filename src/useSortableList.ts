@@ -1,5 +1,6 @@
 import { computed, onBeforeUnmount, ref, toValue } from 'vue'
 import type { SortableItemAttrs, SortableListAttrs, SortableOptions } from './types'
+import { createEdgeScroller } from './scroll/autoScroll'
 
 /**
  * Move the entry at `from` to `to` and return the same array.
@@ -44,6 +45,7 @@ export function useSortableList<T>(options: SortableOptions<T>) {
   const isDragging = ref(false)
 
   const elements = new Map<number, HTMLElement>()
+  const scroller = options.autoScroll ? createEdgeScroller({ axis }) : null
   let drag: DragState | null = null
   let delta = 0
   let keyboardMode = false
@@ -113,6 +115,7 @@ export function useSortableList<T>(options: SortableOptions<T>) {
       markStarted()
     }
     event.preventDefault()
+    scroller?.point(x, y)
 
     const coordinate = axis === 'vertical' ? y : x
     const origin = axis === 'vertical' ? drag.startY : drag.startX
@@ -137,6 +140,7 @@ export function useSortableList<T>(options: SortableOptions<T>) {
     overIndex.value = -1
     delta = 0
     clearOffset(element)
+    scroller?.stop()
     detach()
 
     if (element?.hasPointerCapture(pointerId)) element.releasePointerCapture(pointerId)
@@ -181,6 +185,7 @@ export function useSortableList<T>(options: SortableOptions<T>) {
     const target = event.currentTarget as HTMLElement | null
     target?.setPointerCapture?.(event.pointerId)
     startDrag(index, event.pointerId, event.clientX, event.clientY)
+    scroller?.start(elements.get(index) ?? null)
     attach()
   }
 
