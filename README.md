@@ -68,7 +68,12 @@ need a drag handle instead of the whole row, attach `onPointerdown` from
 | `axis`      | `'vertical' \| 'horizontal'`              | `vertical` | Travel direction.                                  |
 | `threshold` | `number`                                  | `4`        | Pixels before a drag starts.                       |
 | `canMove`   | `(item: T, index: number) => boolean`     | —          | `false` pins an item.                              |
+| `autoScroll`| `boolean`                                 | `false`    | Scroll the nearest scroll container near an edge.  |
 | `onReorder` | `(from: number, to: number) => void`      | —          | Runs after the move. Persist here, then undo on failure. |
+
+With `autoScroll` on, the pointer resting within 56px of the container edge
+scrolls it at up to 18px per frame, ramping with depth. The nearest scrollable
+ancestor is used, and the window when there is none.
 
 ### Returned state
 
