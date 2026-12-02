@@ -16,6 +16,8 @@ export interface SortableOptions<T> {
   onReorder?: (from: number, to: number) => void
   /** Return `false` to pin an item, for example while it is saving. */
   canMove?: (item: T, index: number) => boolean
+  /** Scroll the nearest scroll container while the pointer rests near an edge. */
+  autoScroll?: boolean
 }
 
 export interface SortableListAttrs {
